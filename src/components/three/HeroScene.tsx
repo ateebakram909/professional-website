@@ -225,9 +225,7 @@ function ChartLines() {
                 <meshBasicMaterial color={G} transparent opacity={0.07} side={THREE.DoubleSide} />
             </mesh>
             {/* Chart line */}
-            <line geometry={geo}>
-                <lineBasicMaterial color={GL} linewidth={2} />
-            </line>
+            <primitive object={new THREE.Line(geo, new THREE.LineBasicMaterial({ color: GL, linewidth: 2 }))} />
             {/* Data points */}
             {[[-0.6, 0], [-0.3, 0.25], [0, 0.08], [0.3, 0.55], [0.6, 0.35], [0.9, 0.75]].map(([x, y], i) => (
                 <mesh key={i} position={[x, y, 0]}>
@@ -236,12 +234,14 @@ function ChartLines() {
                 </mesh>
             ))}
             {/* Axes */}
-            <line geometry={new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-0.6, -0.05, 0), new THREE.Vector3(-0.6, 0.9, 0)])}>
-                <lineBasicMaterial color={G} transparent opacity={0.4} />
-            </line>
-            <line geometry={new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-0.6, -0.05, 0), new THREE.Vector3(1.0, -0.05, 0)])}>
-                <lineBasicMaterial color={G} transparent opacity={0.4} />
-            </line>
+            <primitive object={new THREE.Line(
+                new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-0.6, -0.05, 0), new THREE.Vector3(-0.6, 0.9, 0)]),
+                new THREE.LineBasicMaterial({ color: G, transparent: true, opacity: 0.4 })
+            )} />
+            <primitive object={new THREE.Line(
+                new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-0.6, -0.05, 0), new THREE.Vector3(1.0, -0.05, 0)]),
+                new THREE.LineBasicMaterial({ color: G, transparent: true, opacity: 0.4 })
+            )} />
             {/* Chart label backdrop */}
             <mesh position={[0.15, 0.85, 0]}>
                 <planeGeometry args={[0.9, 0.18]} />
@@ -303,9 +303,7 @@ function ConnectionLine({ from, to }: { from: [number, number, number], to: [num
         ]);
     }, [from, to]);
     return (
-        <line geometry={geo}>
-            <lineBasicMaterial color={G} transparent opacity={0.3} />
-        </line>
+        <primitive object={new THREE.Line(geo, new THREE.LineBasicMaterial({ color: G, transparent: true, opacity: 0.3 }))} />
     );
 }
 
